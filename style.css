@@ -17336,3 +17336,76 @@ header {
 
 
 
+/* LOCATION LIST */
+
+.jf-location-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+/* CITY LINKS */
+
+.jf-location-list a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    padding: 10px 17px;
+
+    background: #ffffff;
+    color: #263445;
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 30px;
+
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+
+    text-decoration: none;
+    cursor: pointer;
+
+    transition: all 0.35s ease;
+}
+
+/* LOCATION ICON */
+
+.jf-location-list a::before {
+    content: "\f3c5";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 12px;
+    color: #e63946;
+}
+
+/* HOVER EFFECT */
+
+.jf-location-list a:hover {
+    background: #e63946;
+    color: #ffffff;
+    border-color: #e63946;
+    transform: translateY(-4px);
+    box-shadow: 0 7px 18px rgba(230, 57, 70, 0.25);
+}
+
+.jf-location-list a:hover::before {
+    color: #ffffff;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 576px) {
+
+    .jf-location-list {
+        gap: 9px;
+    }
+
+    .jf-location-list a {
+        padding: 9px 13px;
+        font-size: 12px;
+    }
+
+}
