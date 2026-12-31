@@ -268,3 +268,64 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 });
+
+
+
+
+
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const toggle = document.getElementById("svNavbarToggle");
+    const navbar = document.getElementById("mainNav");
+
+    if (!toggle || !navbar) {
+        console.error("Navbar toggle or mainNav not found!");
+        return;
+    }
+
+    // Open and close mobile menu
+    toggle.addEventListener("click", function (e) {
+        e.preventDefault();
+
+        navbar.classList.toggle("show");
+
+        toggle.classList.toggle("active");
+
+        toggle.setAttribute(
+            "aria-expanded",
+            navbar.classList.contains("show")
+        );
+    });
+
+    // Mobile dropdown submenu
+    document.querySelectorAll("#mainNav .dropdown-toggle").forEach(function (link) {
+
+        link.addEventListener("click", function (e) {
+
+            if (window.innerWidth <= 991) {
+                e.preventDefault();
+
+                const menu = this.nextElementSibling;
+
+                if (menu) {
+                    menu.classList.toggle("show");
+                }
+            }
+
+        });
+
+    });
+
+    // Close menu after clicking a normal link
+    navbar.querySelectorAll("a:not(.dropdown-toggle)").forEach(function (link) {
+        link.addEventListener("click", function () {
+            if (window.innerWidth <= 991) {
+                navbar.classList.remove("show");
+                toggle.classList.remove("active");
+                toggle.setAttribute("aria-expanded", "false");
+            }
+        });
+    });
+
+});
