@@ -1,0 +1,15 @@
+{
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "jenishainvisiblegrillssafetynets.vercel.app"
+        }
+      ],
+      "destination": "https://jenishainvisiblegrillssafetynets.in/$1",
+      "permanent": true
+    }
+  ]
+}
